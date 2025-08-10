@@ -18,11 +18,13 @@ public class ProductController {
     @GetMapping
     public List<Product> list(@RequestParam(value = "q", required = false) String q) {
         if (q != null && !q.isEmpty()) return productService.search(q);
+        System.out.println("from product");
         return productService.listAll();
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Product> get(@PathVariable Long id) {
+        System.out.println("from product id"+id);
         Product p = productService.getById(id);
         return p == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(p);
     }
