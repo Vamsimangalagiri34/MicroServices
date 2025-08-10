@@ -10,20 +10,22 @@ import com.vamsi.OrderService.Client.UserClient;
 import com.vamsi.OrderService.Model.Order;
 import com.vamsi.OrderService.Model.OrderItem;
 import com.vamsi.OrderService.Repository.OrderRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Map;
 
 @Service
 public class OrderService {
     private final OrderRepository orderRepo;
-    private final ProductClient productClient;
+    @Autowired
+    ProductClient productClient;
     private final UserClient userClient;
 
     public OrderService(OrderRepository orderRepo, ProductClient productClient, UserClient userClient) {
         this.orderRepo = orderRepo;
-        this.productClient = productClient;
         this.userClient = userClient;
     }
 
@@ -50,6 +52,11 @@ public class OrderService {
 
         order.setTotalAmount(total);
         order.setCreatedAt(LocalDateTime.now());
+//        productClient
         return orderRepo.save(order);
+    }
+
+    public List<Order> getOrders() {
+        return  orderRepo.findAll();
     }
 }
